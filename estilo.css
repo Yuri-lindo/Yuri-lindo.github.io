@@ -1,0 +1,160 @@
+/* RESET básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* CORPO DA PÁGINA */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f4;
+}
+
+/* MENU (NAVBAR) */
+.menu {
+  list-style: none;
+  background: linear-gradient(90deg, #333, #222);
+  display: flex;
+  justify-content: center;
+  position: sticky;
+  top: 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+/* ITENS */
+.menu li {
+  position: relative;
+}
+
+/* LINKS */
+.menu a {
+  display: block;
+  color: white;
+  padding: 15px 25px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+/* EFEITO HOVER */
+.menu a:hover {
+  background-color: #555;
+  transform: scale(1.05);
+}
+
+/* LINK ATIVO */
+.menu a.ativo {
+  background-color: #04AA6D;
+  border-bottom: 3px solid #00ffae;
+}
+
+/* CONTEÚDO */
+h1 {
+  text-align: center;
+  margin-top: 40px;
+  font-size: 36px;
+}
+
+p {
+  text-align: center;
+  font-size: 18px;
+  margin-top: 10px;
+}
+
+/* ANIMAÇÃO DE ENTRADA */
+h1, p {
+  opacity: 0;
+  animation: aparecer 1s ease forwards;
+}
+
+/*FOTO NO MENU*/
+
+img{
+
+  display: block;
+  margin: 20px auto;
+  border-radius: 50%;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.bloco-seta {
+  display: flex;
+  flex-direction: column; /* ISSO resolve */
+  align-items: center;     /* centraliza tudo */
+  justify-content: center;
+  margin-top: 40px;
+  gap: 10px;
+}
+
+/* TEXTO + SETA */
+.texto-seta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* IMAGEM */
+.bloco-seta img {
+  width: 200px;
+  border-radius: 50%;
+}
+
+/* SETA */
+.seta-curva {
+  display: block;
+}
+
+/* LINHA */
+.seta-curva path {
+  fill: none;
+  stroke: #333;
+  stroke-width: 3;
+}
+
+/* PONTA */
+.seta-curva polygon {
+  fill: #333;
+}
+
+/* linha animada */
+.seta-curva path {
+  fill: none;
+  stroke: #333;
+  stroke-width: 3;
+
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: desenhar 1.5s ease forwards;
+}
+
+/* ponta aparece no final */
+.seta-curva polygon {
+  fill: #333;
+  opacity: 0;
+  animation: aparecerPonta 0.3s ease forwards;
+  animation-delay: 1.3s;
+}
+
+@keyframes desenhar {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes aparecerPonta {
+  to {
+    opacity: 1;
+  }
+}
